@@ -1,0 +1,56 @@
+{% extends 'base/base.html' %}
+{% block title %}{{ medico.nome }}{% endblock %}
+{% block page_title %}<i class="fas fa-user-md mr-2" style="color:#00695C;"></i>{{ medico.nome }}{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item"><a href="{% url 'medicos:lista' %}">Médicos</a></li><li class="breadcrumb-item active">Detalhe</li>{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body text-center pt-4">
+        {% if medico.foto %}<img src="{{ medico.foto.url }}" class="img-circle mb-3" style="width:120px;height:120px;object-fit:cover;">
+        {% else %}<div style="width:120px;height:120px;border-radius:50%;background:#e0e0e0;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;"><i class="fas fa-user-md fa-3x text-muted"></i></div>{% endif %}
+        <h4>{{ medico.nome }}</h4>
+        <p class="text-primary">{{ medico.get_especialidade_display }}</p>
+        <p class="text-muted">CRM: {{ medico.crm }}</p>
+        {% if medico.bio %}<p class="text-muted small">{{ medico.bio }}</p>{% endif %}
+      </div>
+      <div class="card-footer">
+        <a href="{% url 'medicos:editar' medico.pk %}" class="btn btn-warning btn-block"><i class="fas fa-edit mr-2"></i>Editar</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="fas fa-clock mr-2"></i>Grade de Horários</h5>
+      </div>
+      <div class="card-body">
+        <form method="post" class="row g-2 mb-3">{% csrf_token %}
+          <div class="col-md-3">{{ form_horario.dia_semana }}</div>
+          <div class="col-md-3">{{ form_horario.hora_inicio }}</div>
+          <div class="col-md-3">{{ form_horario.hora_fim }}</div>
+          <div class="col-md-3">{{ form_horario.intervalo_min }}</div>#### REMOVER EM VERS
+          OES FUTURAS
+          <div class="col-md-3"><button class="btn btn-success btn-block"><i class="fas fa-plus mr-1"></i>Adicionar</button></div>
+        </form>
+        <table class="table table-sm table-bordered">
+          <thead class="thead-light"><tr><th>Dia</th><th>Início</th><th>Fim</th><th>Intervalo</th><th>Ativo</th></tr></thead>
+          <tbody>
+            {% for h in horarios %}
+            <tr>
+              <td>{{ h.get_dia_semana_display }}</td>
+              <td>{{ h.hora_inicio|time:"H:i" }}</td>
+              <td>{{ h.hora_fim|time:"H:i" }}</td>
+              <td>{{ h.intervalo_min }} min</td> ### REMMOVER EM VERSOES FUTURAS
+              <td>{% if h.ativo %}<span class="badge badge-success">Sim</span>{% else %}<span class="badge badge-secondary">Não</span>{% endif %}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center text-muted">Nenhum horário cadastrado.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

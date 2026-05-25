@@ -1,0 +1,85 @@
+{% extends 'base/base.html' %}
+{% load humanize %}
+{% block title %}Financeiro{% endblock %}
+{% block page_title %}<i class="fas fa-exchange-alt mr-2" style="color:#00695C;"></i>Transações{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item active">Financeiro</li>{% endblock %}
+{% block content %}
+<!-- Resumo -->
+<div class="row mb-3">
+  <div class="col-md-4">
+    <div class="info-box bg-success"><span class="info-box-icon"><i class="fas fa-arrow-up"></i></span>
+      <div class="info-box-content"><span class="info-box-text">Total Receitas</span><span class="info-box-number">R$ {{ total_receitas|floatformat:2 }}</span></div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="info-box bg-danger"><span class="info-box-icon"><i class="fas fa-arrow-down"></i></span>
+      <div class="info-box-content"><span class="info-box-text">Total Despesas</span><span class="info-box-number">R$ {{ total_despesas|floatformat:2 }}</span></div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="info-box {% if saldo >= 0 %}bg-primary{% else %}bg-warning{% endif %}">
+      <span class="info-box-icon"><i class="fas fa-balance-scale"></i></span>
+      <div class="info-box-content"><span class="info-box-text">Saldo</span><span class="info-box-number">R$ {{ saldo|floatformat:2 }}</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <form method="get" class="row align-items-end g-2">
+      <div class="col-md-3">
+        <input type="text" name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="Buscar...">
+      </div>
+      <div class="col-md-2">
+        <select name="tipo" class="form-control form-control-sm">
+          <option value="">Tipo</option>
+          <option value="receita" {% if tipo == 'receita' %}selected{% endif %}>Receita</option>
+          <option value="despesa" {% if tipo == 'despesa' %}selected{% endif %}>Despesa</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select name="status" class="form-control form-control-sm">
+          <option value="">Status</option>
+          <option value="pago" {% if status == 'pago' %}selected{% endif %}>Pago</option>
+          <option value="pendente" {% if status == 'pendente' %}selected{% endif %}>Pendente</option>
+          <option value="cancelado" {% if status == 'cancelado' %}selected{% endif %}>Cancelado</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <input type="month" name="mes" value="{{ mes }}" class="form-control form-control-sm">
+      </div>
+      <div class="col-md-1"><button class="btn btn-primary btn-sm btn-block">Filtrar</button></div>
+      <div class="col-md-2 text-right">
+        <a href="{% url 'financeiro:novo' %}" class="btn btn-success btn-sm btn-block"><i class="fas fa-plus mr-1"></i>Nova</a>
+      </div>
+    </form>
+  </div>
+  <div class="card-body p-0">
+    <table class="table table-hover table-striped mb-0">
+      <thead class="thead-dark">
+        <tr><th>Data</th><th>Tipo</th><th>Descrição</th><th>Categoria</th><th>Método</th><th>Valor</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for t in transacoes %}
+        <tr>
+          <td class="text-nowrap">{{ t.data|date:"d/m/Y" }}</td>
+          <td><span class="badge badge-{{ t.tipo_badge }}">{{ t.get_tipo_display }}</span></td>
+          <td>{{ t.descricao }}</td>
+          <td><small>{{ t.categoria|default:"—" }}</small></td>
+          <td><small>{{ t.get_metodo_display }}</small></td>
+          <td class="text-{{ t.tipo_badge }} text-nowrap"><strong>R$ {{ t.valor|floatformat:2 }}</strong></td>
+          <td>
+            {% if t.status == 'pago' %}<span class="badge badge-success">Pago</span>
+            {% elif t.status == 'pendente' %}<span class="badge badge-warning">Pendente</span>
+            {% else %}<span class="badge badge-secondary">Cancelado</span>{% endif %}
+          </td>
+          <td><a href="{% url 'financeiro:editar' t.pk %}" class="btn btn-xs btn-warning"><i class="fas fa-edit"></i></a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" class="text-center py-4 text-muted">Nenhuma transação encontrada.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

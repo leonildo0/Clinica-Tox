@@ -1,0 +1,7 @@
+[
+  {"model":"apps.exames.tipoexame","pk":1,"fields":{"nome":"Toxicológico Completo (CTB)","categoria":"toxicologico","descricao":"Exame toxicológico para habilitação conforme CTB","valor":"150.00","duracao_min":30,"instrucoes":"Não urinar 2 horas antes do exame","ativo":true}},
+  {"model":"apps.exames.tipoexame","pk":2,"fields":{"nome":"Acuidade Visual","categoria":"visao","descricao":"Exame de visão para habilitação e admissão","valor":"80.00","duracao_min":20,"instrucoes":"Trazer óculos ou lentes se usar","ativo":true}},
+  {"model":"apps.exames.tipoexame","pk":3,"fields":{"nome":"Psicotécnico Básico","categoria":"psicotecnico","descricao":"Avaliação psicológica para motoristas","valor":"120.00","duracao_min":60,"instrucoes":"Dormir bem na noite anterior","ativo":true}},
+  {"model":"apps.exames.tipoexame","pk":4,"fields":{"nome":"Toxicológico + Psicotécnico","categoria":"toxicologico","descricao":"Combo para renovação CNH categoria D/E","valor":"230.00","duracao_min":90,"instrucoes":"Jejum de 2h para o exame toxicológico","ativo":true}},
+  {"model":"apps.exames.tipoexame","pk":5,"fields":{"nome":"Exame Admissional Completo","categoria":"outros","descricao":"Toxicológico + Visão + Psicotécnico para admissão","valor":"300.00","duracao_min":120,"instrucoes":"Trazer documentos pessoais","ativo":true}}
+]

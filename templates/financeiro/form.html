@@ -1,0 +1,34 @@
+{% extends 'base/base.html' %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block page_title %}<i class="fas fa-file-invoice-dollar mr-2" style="color:#00695C;"></i>{{ titulo }}{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item"><a href="{% url 'financeiro:lista' %}">Financeiro</a></li><li class="breadcrumb-item active">{{ titulo }}</li>{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-10">
+    <div class="card">
+      <div class="card-header bg-gradient-teal text-white"><h5 class="mb-0">{{ titulo }}</h5></div>
+      <div class="card-body">
+        <form method="post" enctype="multipart/form-data">{% csrf_token %}
+          <div class="row">
+            <div class="col-md-2"><div class="form-group">{{ form.tipo.label_tag }}{{ form.tipo }}</div></div>
+            <div class="col-md-6"><div class="form-group">{{ form.descricao.label_tag }}{{ form.descricao }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.categoria.label_tag }}{{ form.categoria }}</div></div>
+            <div class="col-md-3"><div class="form-group">{{ form.valor.label_tag }}{{ form.valor }}</div></div>
+            <div class="col-md-3"><div class="form-group">{{ form.data.label_tag }}{{ form.data }}</div></div>
+            <div class="col-md-3"><div class="form-group">{{ form.vencimento.label_tag }}{{ form.vencimento }}</div></div>
+            <div class="col-md-3"><div class="form-group">{{ form.status.label_tag }}{{ form.status }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.metodo.label_tag }}{{ form.metodo }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.paciente.label_tag }}{{ form.paciente }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.empresa.label_tag }}{{ form.empresa }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.agendamento.label_tag }}{{ form.agendamento }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.comprovante.label_tag }}{{ form.comprovante }}</div></div>
+            <div class="col-md-12"><div class="form-group">{{ form.observacoes.label_tag }}{{ form.observacoes }}</div></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-save mr-2"></i>Salvar</button>
+          <a href="{% url 'financeiro:lista' %}" class="btn btn-secondary btn-lg">Cancelar</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

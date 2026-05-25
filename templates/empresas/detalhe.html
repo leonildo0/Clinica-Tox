@@ -1,0 +1,52 @@
+{% extends 'base/base.html' %}
+{% block title %}{{ empresa }}{% endblock %}
+{% block page_title %}<i class="fas fa-building mr-2" style="color:#00695C;"></i>{{ empresa }}{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item"><a href="{% url 'empresas:lista' %}">Empresas</a></li><li class="breadcrumb-item active">Detalhe</li>{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-5">
+    <div class="card">
+      <div class="card-header bg-gradient-navy text-white"><h5 class="mb-0">{{ empresa.razao_social }}</h5></div>
+      <div class="card-body">
+        <dl class="row mb-0">
+          <dt class="col-5">Nome Fantasia</dt><dd class="col-7">{{ empresa.nome_fantasia|default:"—" }}</dd>
+          <dt class="col-5">CNPJ</dt><dd class="col-7">{{ empresa.cnpj }}</dd>
+          <dt class="col-5">Insc. Estadual</dt><dd class="col-7">{{ empresa.inscricao_estadual|default:"—" }}</dd>
+          <dt class="col-5">Telefone</dt><dd class="col-7">{{ empresa.telefone|default:"—" }}</dd>
+          <dt class="col-5">E-mail</dt><dd class="col-7">{{ empresa.email|default:"—" }}</dd>
+          <dt class="col-5">Responsável</dt><dd class="col-7">{{ empresa.responsavel|default:"—" }}</dd>
+          <dt class="col-5">Cidade</dt><dd class="col-7">{{ empresa.cidade|default:"—" }}/{{ empresa.estado }}</dd>
+          <dt class="col-5">Contrato</dt><dd class="col-7">{% if empresa.tem_contrato %}<span class="badge badge-success">Sim</span>{% else %}<span class="badge badge-secondary">Não</span>{% endif %}</dd>
+          {% if empresa.desconto_percentual %}<dt class="col-5">Desconto</dt><dd class="col-7">{{ empresa.desconto_percentual }}%</dd>{% endif %}
+        </dl>
+      </div>
+      <div class="card-footer">
+        <a href="{% url 'empresas:editar' empresa.pk %}" class="btn btn-warning btn-sm"><i class="fas fa-edit mr-1"></i>Editar</a>
+        <a href="{% url 'empresas:excluir' empresa.pk %}" class="btn btn-danger btn-sm"><i class="fas fa-trash mr-1"></i>Desativar</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-7">
+    <div class="card">
+      <div class="card-header"><h5 class="mb-0"><i class="fas fa-users mr-2"></i>Funcionários Cadastrados ({{ empresa.funcionarios.filter.count }})</h5></div>
+      <div class="card-body p-0">
+        <table class="table table-sm table-hover mb-0">
+          <thead class="thead-light"><tr><th>Nome</th><th>CPF</th><th>Cargo</th><th></th></tr></thead>
+          <tbody>
+            {% for f in empresa.funcionarios.all %}
+            <tr>
+              <td>{{ f.nome_completo }}</td>
+              <td>{{ f.cpf }}</td>
+              <td>{{ f.cargo_empresa|default:"—" }}</td>
+              <td><a href="{% url 'pacientes:detalhe' f.pk %}" class="btn btn-xs btn-info"><i class="fas fa-eye"></i></a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="text-center py-3 text-muted">Nenhum funcionário vinculado.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'base/base.html' %}
+{% block title %}Agendamento #{{ ag.pk }}{% endblock %}
+{% block page_title %}<i class="fas fa-calendar-check mr-2" style="color:#00695C;"></i>Agendamento #{{ ag.pk }}{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item"><a href="{% url 'agendamento:lista' %}">Agendamentos</a></li><li class="breadcrumb-item active">#{{ ag.pk }}</li>{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header"><h5>Informações do Agendamento</h5></div>
+      <div class="card-body">
+        <dl class="row">
+          <dt class="col-5">Paciente</dt><dd class="col-7"><a href="{% url 'pacientes:detalhe' ag.paciente.pk %}">{{ ag.paciente.nome_completo }}</a></dd>
+          <dt class="col-5">Tipo de Exame</dt><dd class="col-7">{{ ag.tipo_exame }}</dd>
+          <dt class="col-5">Data/Hora</dt><dd class="col-7">{{ ag.data_agendamento|date:"d/m/Y" }} às {{ ag.hora_agendamento|time:"H:i" }}</dd>
+          <dt class="col-5">Médico</dt><dd class="col-7">{{ ag.medico|default:"—" }}</dd>
+          <dt class="col-5">Status</dt><dd class="col-7"><span class="badge badge-{{ ag.status_badge }} badge-lg">{{ ag.get_status_display }}</span></dd>
+          <dt class="col-5">Pagamento</dt><dd class="col-7">{{ ag.get_forma_pagamento_display }}</dd>
+          {% if ag.empresa %}<dt class="col-5">Empresa</dt><dd class="col-7">{{ ag.empresa }}</dd>{% endif %}
+          <dt class="col-5">Valor</dt><dd class="col-7">R$ {{ ag.valor|floatformat:2 }}</dd>
+          <dt class="col-5">Desconto</dt><dd class="col-7">R$ {{ ag.desconto|floatformat:2 }}</dd>
+          <dt class="col-5">Valor Final</dt><dd class="col-7"><strong class="text-success">R$ {{ ag.valor_final|floatformat:2 }}</strong></dd>
+          {% if ag.observacoes %}<dt class="col-5">Obs.</dt><dd class="col-7">{{ ag.observacoes }}</dd>{% endif %}
+        </dl>
+      </div>
+      <div class="card-footer">
+        <a href="{% url 'agendamento:editar' ag.pk %}" class="btn btn-warning"><i class="fas fa-edit mr-1"></i>Editar</a>
+        <a href="{% url 'agendamento:lista' %}" class="btn btn-secondary">Voltar</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header"><h5>Alterar Status</h5></div>
+      <div class="card-body">
+        <form method="post" action="{% url 'agendamento:alterar_status' ag.pk %}">
+          {% csrf_token %}
+          <div class="form-group">
+            <select name="status" class="form-control form-control-lg">
+              <option value="agendado" {% if ag.status == 'agendado' %}selected{% endif %}>Agendado</option>
+              <option value="confirmado" {% if ag.status == 'confirmado' %}selected{% endif %}>Confirmado</option>
+              <option value="em_atendimento" {% if ag.status == 'em_atendimento' %}selected{% endif %}>Em Atendimento</option>
+              <option value="concluido" {% if ag.status == 'concluido' %}selected{% endif %}>Concluído</option>
+              <option value="cancelado" {% if ag.status == 'cancelado' %}selected{% endif %}>Cancelado</option>
+              <option value="faltou" {% if ag.status == 'faltou' %}selected{% endif %}>Não Compareceu</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-block"><i class="fas fa-check mr-2"></i>Atualizar Status</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

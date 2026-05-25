@@ -1,0 +1,63 @@
+{% extends 'base/base.html' %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block page_title %}<i class="fas fa-building mr-2" style="color:#00695C;"></i>{{ titulo }}{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item"><a href="{% url 'empresas:lista' %}">Empresas</a></li><li class="breadcrumb-item active">{{ titulo }}</li>{% endblock %}
+{% block content %}
+<form method="post">{% csrf_token %}
+  <div class="row">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header bg-gradient-navy text-white"><h5 class="mb-0">Dados da Empresa</h5></div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-8"><div class="form-group">{{ form.razao_social.label_tag }}{{ form.razao_social }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.cnpj.label_tag }}{{ form.cnpj }}</div></div>
+            <div class="col-md-8"><div class="form-group">{{ form.nome_fantasia.label_tag }}{{ form.nome_fantasia }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.inscricao_estadual.label_tag }}{{ form.inscricao_estadual }}</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h5 class="mb-0">Endereço</h5></div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-3"><div class="form-group">{{ form.cep.label_tag }}{{ form.cep }}</div></div>
+            <div class="col-md-7"><div class="form-group">{{ form.logradouro.label_tag }}{{ form.logradouro }}</div></div>
+            <div class="col-md-2"><div class="form-group">{{ form.numero.label_tag }}{{ form.numero }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.bairro.label_tag }}{{ form.bairro }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.cidade.label_tag }}{{ form.cidade }}</div></div>
+            <div class="col-md-2"><div class="form-group">{{ form.estado.label_tag }}{{ form.estado }}</div></div>
+            <div class="col-md-2"><div class="form-group">{{ form.complemento.label_tag }}{{ form.complemento }}</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h5 class="mb-0">Contato</h5></div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4"><div class="form-group">{{ form.telefone.label_tag }}{{ form.telefone }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.celular.label_tag }}{{ form.celular }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.email.label_tag }}{{ form.email }}</div></div>
+            <div class="col-md-6"><div class="form-group">{{ form.responsavel.label_tag }}{{ form.responsavel }}</div></div>
+            <div class="col-md-6"><div class="form-group">{{ form.cargo_responsavel.label_tag }}{{ form.cargo_responsavel }}</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-header"><h5 class="mb-0">Contrato / Convênio</h5></div>
+        <div class="card-body">
+          <div class="form-group">{{ form.tem_contrato }} {{ form.tem_contrato.label_tag }}</div>
+          <div class="form-group">{{ form.data_contrato.label_tag }}{{ form.data_contrato }}</div>
+          <div class="form-group">{{ form.desconto_percentual.label_tag }}{{ form.desconto_percentual }}</div>
+          <div class="form-group">{{ form.observacoes.label_tag }}{{ form.observacoes }}</div>
+          <div class="form-group">{{ form.ativo }} {{ form.ativo.label_tag }}</div>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block btn-lg"><i class="fas fa-save mr-2"></i>Salvar</button>
+      <a href="{% url 'empresas:lista' %}" class="btn btn-secondary btn-block">Cancelar</a>
+    </div>
+  </div>
+</form>
+{% endblock %}

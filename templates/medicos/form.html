@@ -1,0 +1,28 @@
+{% extends 'base/base.html' %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block page_title %}<i class="fas fa-user-md mr-2" style="color:#00695C;"></i>{{ titulo }}{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item"><a href="{% url 'medicos:lista' %}">Médicos</a></li><li class="breadcrumb-item active">{{ titulo }}</li>{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-8">
+  <div class="card">
+    <div class="card-body">
+      <form method="post" enctype="multipart/form-data">{% csrf_token %}
+        <div class="row">
+          <div class="col-md-8"><div class="form-group">{{ form.nome.label_tag }}{{ form.nome }}</div></div>
+          <div class="col-md-4"><div class="form-group">{{ form.crm.label_tag }}{{ form.crm }}</div></div>
+          <div class="col-md-6"><div class="form-group">{{ form.especialidade.label_tag }}{{ form.especialidade }}</div></div>
+          <div class="col-md-6"><div class="form-group">{{ form.cpf.label_tag }}{{ form.cpf }}</div></div>
+          <div class="col-md-6"><div class="form-group">{{ form.telefone.label_tag }}{{ form.telefone }}</div></div>
+          <div class="col-md-6"><div class="form-group">{{ form.celular.label_tag }}{{ form.celular }}</div></div>
+          <div class="col-md-12"><div class="form-group">{{ form.email.label_tag }}{{ form.email }}</div></div>
+          <div class="col-md-12"><div class="form-group">{{ form.bio.label_tag }}{{ form.bio }}</div></div>
+          <div class="col-md-6"><div class="form-group">{{ form.foto.label_tag }}{{ form.foto }}</div></div>
+          <div class="col-md-6 d-flex align-items-end"><div class="form-group">{{ form.ativo }} {{ form.ativo.label_tag }}</div></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-save mr-2"></i>Salvar</button>
+        <a href="{% url 'medicos:lista' %}" class="btn btn-secondary btn-lg">Cancelar</a>
+      </form>
+    </div>
+  </div>
+</div></div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base/base.html' %}
+{% block content %}
+<div class="card card-danger" style="max-width:500px;margin:auto;">
+  <div class="card-header"><h5>Confirmar Desativação</h5></div>
+  <div class="card-body">
+    <p>Deseja desativar a empresa <strong>{{ empresa.razao_social }}</strong>?</p>
+    <form method="post">{% csrf_token %}
+      <button class="btn btn-danger">Sim, desativar</button>
+      <a href="{% url 'empresas:lista' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

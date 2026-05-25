@@ -1,0 +1,25 @@
+{% extends 'base/base.html' %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block page_title %}<i class="fas fa-vial mr-2" style="color:#00695C;"></i>{{ titulo }}{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item"><a href="{% url 'exames:lista_tipos' %}">Tipos de Exame</a></li><li class="breadcrumb-item active">{{ titulo }}</li>{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-8">
+  <div class="card">
+    <div class="card-body">
+      <form method="post">{% csrf_token %}
+        <div class="row">
+          <div class="col-md-8"><div class="form-group">{{ form.nome.label_tag }}{{ form.nome }}</div></div>
+          <div class="col-md-4"><div class="form-group">{{ form.categoria.label_tag }}{{ form.categoria }}</div></div>
+          <div class="col-md-4"><div class="form-group">{{ form.valor.label_tag }}{{ form.valor }}</div></div>
+          <div class="col-md-4"><div class="form-group">{{ form.duracao_min.label_tag }}{{ form.duracao_min }}</div></div>
+          <div class="col-md-4 d-flex align-items-end"><div class="form-group">{{ form.ativo }} {{ form.ativo.label_tag }}</div></div>
+          <div class="col-md-6"><div class="form-group">{{ form.descricao.label_tag }}{{ form.descricao }}</div></div>
+          <div class="col-md-6"><div class="form-group">{{ form.instrucoes.label_tag }}{{ form.instrucoes }}</div></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-save mr-2"></i>Salvar</button>
+        <a href="{% url 'exames:lista_tipos' %}" class="btn btn-secondary btn-lg">Cancelar</a>
+      </form>
+    </div>
+  </div>
+</div></div>
+{% endblock %}

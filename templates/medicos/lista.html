@@ -1,0 +1,29 @@
+{% extends 'base/base.html' %}
+{% block title %}Médicos{% endblock %}
+{% block page_title %}<i class="fas fa-user-md mr-2" style="color:#00695C;"></i>Médicos{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item active">Médicos</li>{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-12 mb-3 text-right"><a href="{% url 'medicos:novo' %}" class="btn btn-success"><i class="fas fa-plus mr-1"></i>Novo Médico</a></div>
+  {% for m in medicos %}
+  <div class="col-md-4 mb-3">
+    <div class="card h-100">
+      <div class="card-body text-center">
+        {% if m.foto %}<img src="{{ m.foto.url }}" class="img-circle mb-3" style="width:80px;height:80px;object-fit:cover;" alt="">
+        {% else %}<div class="mb-3" style="width:80px;height:80px;border-radius:50%;background:#e0e0e0;display:flex;align-items:center;justify-content:center;margin:0 auto;"><i class="fas fa-user-md fa-2x text-muted"></i></div>{% endif %}
+        <h5 class="mb-1">{{ m.nome }}</h5>
+        <p class="text-muted mb-1">{{ m.get_especialidade_display }}</p>
+        <p class="text-muted small mb-2">CRM: {{ m.crm }}</p>
+        <p class="mb-0"><i class="fas fa-phone mr-1 text-muted"></i>{{ m.celular|default:m.telefone|default:"—" }}</p>
+      </div>
+      <div class="card-footer text-center">
+        <a href="{% url 'medicos:detalhe' m.pk %}" class="btn btn-info btn-sm"><i class="fas fa-eye mr-1"></i>Ver</a>
+        <a href="{% url 'medicos:editar' m.pk %}" class="btn btn-warning btn-sm"><i class="fas fa-edit mr-1"></i>Editar</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12"><div class="alert alert-info">Nenhum médico cadastrado.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

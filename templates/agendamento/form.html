@@ -1,0 +1,32 @@
+{% extends 'base/base.html' %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block page_title %}<i class="fas fa-calendar-plus mr-2" style="color:#00695C;"></i>{{ titulo }}{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item"><a href="{% url 'agendamento:lista' %}">Agendamentos</a></li><li class="breadcrumb-item active">{{ titulo }}</li>{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-10">
+    <div class="card">
+      <div class="card-header bg-gradient-teal text-white"><h5 class="mb-0"><i class="fas fa-calendar-alt mr-2"></i>{{ titulo }}</h5></div>
+      <div class="card-body">
+        <form method="post">{% csrf_token %}
+          <div class="row">
+            <div class="col-md-6"><div class="form-group">{{ form.paciente.label_tag }}{{ form.paciente }}</div></div>
+            <div class="col-md-6"><div class="form-group">{{ form.tipo_exame.label_tag }}{{ form.tipo_exame }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.data_agendamento.label_tag }}{{ form.data_agendamento }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.hora_agendamento.label_tag }}{{ form.hora_agendamento }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.medico.label_tag }}{{ form.medico }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.forma_pagamento.label_tag }}{{ form.forma_pagamento }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.empresa.label_tag }}{{ form.empresa }}</div></div>
+            <div class="col-md-2"><div class="form-group">{{ form.valor.label_tag }}{{ form.valor }}</div></div>
+            <div class="col-md-2"><div class="form-group">{{ form.desconto.label_tag }}{{ form.desconto }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.status.label_tag }}{{ form.status }}</div></div>
+            <div class="col-md-12"><div class="form-group">{{ form.observacoes.label_tag }}{{ form.observacoes }}</div></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-save mr-2"></i>Salvar</button>
+          <a href="{% url 'agendamento:lista' %}" class="btn btn-secondary btn-lg">Cancelar</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

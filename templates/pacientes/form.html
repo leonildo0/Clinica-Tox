@@ -1,0 +1,87 @@
+{% extends 'base/base.html' %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block page_title %}<i class="fas fa-user-edit mr-2" style="color:#00695C;"></i>{{ titulo }}{% endblock %}
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'pacientes:lista' %}">Pacientes</a></li>
+<li class="breadcrumb-item active">{{ titulo }}</li>
+{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <div class="row">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header bg-gradient-teal text-white"><h5 class="mb-0"><i class="fas fa-id-card mr-2"></i>Dados Pessoais</h5></div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-8"><div class="form-group">{{ form.nome_completo.label_tag }}{{ form.nome_completo }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.cpf.label_tag }}{{ form.cpf }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.rg.label_tag }}{{ form.rg }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.data_nascimento.label_tag }}{{ form.data_nascimento }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.sexo.label_tag }}{{ form.sexo }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.estado_civil.label_tag }}{{ form.estado_civil }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.tipo_sanguineo.label_tag }}{{ form.tipo_sanguineo }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.profissao.label_tag }}{{ form.profissao }}</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header bg-gradient-navy text-white"><h5 class="mb-0"><i class="fas fa-car mr-2"></i>Habilitação (CNH)</h5></div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4"><div class="form-group">{{ form.numero_cnh.label_tag }}{{ form.numero_cnh }}</div></div>
+            <div class="col-md-3"><div class="form-group">{{ form.categoria_cnh.label_tag }}{{ form.categoria_cnh }}</div></div>
+            <div class="col-md-3"><div class="form-group">{{ form.validade_cnh.label_tag }}{{ form.validade_cnh }}</div></div>
+            <div class="col-md-2 d-flex align-items-end"><div class="form-group">{{ form.primeira_habilitacao }} {{ form.primeira_habilitacao.label_tag }}</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h5 class="mb-0"><i class="fas fa-map-marker-alt mr-2"></i>Endereço e Contato</h5></div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-3"><div class="form-group">{{ form.cep.label_tag }}{{ form.cep }}</div></div>
+            <div class="col-md-7"><div class="form-group">{{ form.logradouro.label_tag }}{{ form.logradouro }}</div></div>
+            <div class="col-md-2"><div class="form-group">{{ form.numero.label_tag }}{{ form.numero }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.complemento.label_tag }}{{ form.complemento }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.bairro.label_tag }}{{ form.bairro }}</div></div>
+            <div class="col-md-3"><div class="form-group">{{ form.cidade.label_tag }}{{ form.cidade }}</div></div>
+            <div class="col-md-1"><div class="form-group">{{ form.estado.label_tag }}{{ form.estado }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.telefone.label_tag }}{{ form.telefone }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.celular.label_tag }}{{ form.celular }}</div></div>
+            <div class="col-md-4"><div class="form-group">{{ form.email.label_tag }}{{ form.email }}</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-header"><h5 class="mb-0"><i class="fas fa-building mr-2"></i>Empresa</h5></div>
+        <div class="card-body">
+          <div class="form-group">{{ form.empresa.label_tag }}{{ form.empresa }}</div>
+          <div class="form-group">{{ form.cargo_empresa.label_tag }}{{ form.cargo_empresa }}</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h5 class="mb-0"><i class="fas fa-notes-medical mr-2"></i>Dados Médicos</h5></div>
+        <div class="card-body">
+          <div class="form-group">{{ form.alergias.label_tag }}{{ form.alergias }}</div>
+          <div class="form-group">{{ form.medicamentos.label_tag }}{{ form.medicamentos }}</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h5 class="mb-0"><i class="fas fa-image mr-2"></i>Foto</h5></div>
+        <div class="card-body">
+          <div class="form-group">{{ form.foto }}</div>
+          <div class="form-group">{{ form.observacoes.label_tag }}{{ form.observacoes }}</div>
+          <div class="form-group">{{ form.ativo }} {{ form.ativo.label_tag }}</div>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block btn-lg">
+        <i class="fas fa-save mr-2"></i>Salvar
+      </button>
+      <a href="{% url 'pacientes:lista' %}" class="btn btn-secondary btn-block">Cancelar</a>
+    </div>
+  </div>
+</form>
+{% endblock %}
