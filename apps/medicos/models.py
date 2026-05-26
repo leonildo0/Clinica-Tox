@@ -41,7 +41,7 @@ class HorarioMedico(models.Model):
     dia_semana  = models.IntegerField('Dia da Semana', choices=DIAS_SEMANA)
     hora_inicio = models.TimeField('Hora Início')
     hora_fim    = models.TimeField('Hora Fim')
-    intervalo_min = models.IntegerField('Intervalo entre consultas (min)', default=30) ###REMOVER EM VERSÕES FUTURAS
+   ## intervalo_min = models.IntegerField('Intervalo entre consultas (min)', default=30) ###REMOVER EM VERSÕES FUTURAS
     ativo       = models.BooleanField('Ativo', default=True)
 
     class Meta:

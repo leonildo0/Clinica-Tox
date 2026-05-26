@@ -29,19 +29,18 @@
           <div class="col-md-3">{{ form_horario.dia_semana }}</div>
           <div class="col-md-3">{{ form_horario.hora_inicio }}</div>
           <div class="col-md-3">{{ form_horario.hora_fim }}</div>
-          <div class="col-md-3">{{ form_horario.intervalo_min }}</div>#### REMOVER EM VERS
-          OES FUTURAS
+          
           <div class="col-md-3"><button class="btn btn-success btn-block"><i class="fas fa-plus mr-1"></i>Adicionar</button></div>
         </form>
         <table class="table table-sm table-bordered">
-          <thead class="thead-light"><tr><th>Dia</th><th>Início</th><th>Fim</th><th>Intervalo</th><th>Ativo</th></tr></thead>
+          <thead class="thead-light"><tr><th>Dia</th><th>Início</th><th>Fim</th><th>Ativo</th></tr></thead>
           <tbody>
             {% for h in horarios %}
             <tr>
               <td>{{ h.get_dia_semana_display }}</td>
               <td>{{ h.hora_inicio|time:"H:i" }}</td>
               <td>{{ h.hora_fim|time:"H:i" }}</td>
-              <td>{{ h.intervalo_min }} min</td> ### REMMOVER EM VERSOES FUTURAS
+              
               <td>{% if h.ativo %}<span class="badge badge-success">Sim</span>{% else %}<span class="badge badge-secondary">Não</span>{% endif %}</td>
             </tr>
             {% empty %}
